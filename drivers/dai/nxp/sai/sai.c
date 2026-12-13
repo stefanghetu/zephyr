@@ -227,6 +227,10 @@ static int sai_config_set(const struct device *dev,
 		LOG_ERR("wrong DAI type: %d", cfg->type);
 		return -EINVAL;
 	}
+	if (size < sizeof(*bespoke)) {
+		LOG_ERR("bespoke data too small: %zu", size);
+		return -EINVAL;
+	}
 
 	bespoke = bespoke_data;
 	data = dev->data;
